@@ -1,175 +1,83 @@
 # Online Retail Sales Analysis
 
-## Project Overview
+An analysis of 13 months of online retail transactions (1 December 2010 to 9 December 2011) using Python, Pandas and Power BI. It looks at where revenue comes from, which products sell, and how customers buy.
 
-This project explores an online retail transaction dataset to understand sales performance, product demand, customer behaviour, and revenue trends.
+## Key Findings
 
-Using Python and Pandas, I performed data cleaning, transaction investigation, and Exploratory Data Analysis (EDA) to identify meaningful business insights.
+| Area | Finding |
+|---|---|
+| Total net revenue | About £9.73 million |
+| Markets | The United Kingdom brings in 83.97% of net revenue, out of 38 countries |
+| Best month | November 2011, about £1.46 million |
+| Products | Among the 10 best sellers by quantity, 85123A earned the most (£104,462.75) despite ranking fifth in units |
+| Customers | The top 10 customers contribute 16.53% of identified customer revenue |
 
-The goal is to transform raw transaction data into useful information that can support better business decisions.
+*December 2011 is a partial month (up to 9 December), so do not compare it with full months. Product rankings exclude one unusually large order (invoice 581483, 80,995 units).*
 
-## Objectives
+## Recommendations
 
-- Clean and prepare raw retail transaction data.
-- Investigate sales, returns, and financial adjustments.
-- Analyse revenue across different countries.
-- Identify monthly revenue trends.
-- Understand top-performing products.
-- Analyse customer revenue and purchasing behaviour.
-- Identify important business insights.
+- **Reduce reliance on the UK.** Test targeted campaigns in the next largest markets: the Netherlands, EIRE, Germany and France.
+- **Plan early for the year-end peak.** Revenue was much higher from September to November, so stock and staffing should be ready before then. One year of data cannot confirm that this repeats.
+- **Look after high-value customers.** Offer loyalty benefits or early access to the biggest and most frequent buyers.
+- **Judge products by revenue as well as units.** A high-selling item can earn relatively little.
+- **Review manual adjustments.** 31 large negative entries total about £106,760 and should be checked separately from product returns.
 
-## Tools & Technologies
+## Power BI Dashboard
 
-- **Python** – Data analysis
-- **Pandas** – Data manipulation and cleaning
-- **NumPy** – Numerical operations
-- **Matplotlib** – Data visualization
-- **Jupyter Notebook** – Analysis environment
-- **Power BI** – Planned interactive dashboard
+File: [`Reports/Customer_sales_analysis_Dashboard.pbix`](Reports/Customer_sales_analysis_Dashboard.pbix) (open with Power BI Desktop)
+
+- **Retail Sales Overview:** headline figures, revenue over time and revenue by country
+- **Product & Customer Analysis:** product and customer comparisons
 
 ## Dataset
 
-The project uses the Online Retail dataset.
+[Online Retail dataset, UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/352/online+retail): 541,909 rows and 8 columns (`InvoiceNo`, `StockCode`, `Description`, `Quantity`, `InvoiceDate`, `UnitPrice`, `CustomerID`, `Country`).
 
-**Original dataset:**
-- Rows: 541,909
-- Columns: 8
+The data files are not included in this repository.
 
-**Main columns:**
-- InvoiceNo
-- StockCode
-- Description
-- Quantity
-- InvoiceDate
-- UnitPrice
-- CustomerID
-- Country
+## Method
+
+**Cleaning** (`notebooks/01_data_inspection.ipynb`)
+
+- Removed 5,268 duplicate rows, leaving 536,641
+- Investigated missing values (about 25% of rows have no `CustomerID`), negative quantities and zero or negative prices
+- Added `Revenue` (`Quantity × UnitPrice`)
+- Labelled each row by transaction type (product, shipping, discount, manual adjustment and others) and as a sale or return (based on the sign of `Quantity`)
+
+**Exploratory analysis** (`notebooks/02_EDA.ipynb`)
+
+- Revenue by country and by month
+- Top products by quantity and their revenue
+- Customer revenue, order frequency and average order value
 
 ## Project Structure
 
 ```text
-Customer_sales_analysis/
-│
-├── Data/
-│   ├── raw/
-│   └── processed/
-│       └── online_retail_cleaned.csv
-│
-├── Notebooks/
-│   ├── 01_Data_Cleaning.ipynb
+Customer_Sales_Analysis/
+├── Reports/
+│   └── Customer_sales_analysis_Dashboard.pbix
+├── notebooks/
+│   ├── 01_data_inspection.ipynb
 │   └── 02_EDA.ipynb
-│
+├── .gitignore
 └── README.md
 ```
 
-## Data Cleaning
+## How to Run
 
-The following cleaning and preparation steps were performed:
+1. Clone the repository.
+2. Install the libraries: `pip install pandas numpy matplotlib openpyxl jupyter`
+3. Download the dataset from the link above.
+4. In both notebooks, change the `D:\...` file paths to match your computer. The first notebook reads the Excel file and saves `online_retail_cleaned.csv`, which the second one loads.
+5. Run `01_data_inspection.ipynb`, then `02_EDA.ipynb`.
 
-- Inspected dataset structure and data types.
-- Identified missing values.
-- Removed 5,268 duplicate records.
-- Investigated negative quantities and transaction values.
-- Created a Revenue column using Quantity × UnitPrice.
-- Cleaned product descriptions.
-- Categorised transaction types.
-- Created transaction status categories.
-- Saved the cleaned dataset for further analysis.
+## Limitations
 
-**Final cleaned dataset:** 536,641 rows.
+- Net revenue includes shipping and accounting adjustments, not only product sales.
+- Customer analysis leaves out rows without a `CustomerID`.
+- "Return" covers every negative quantity, including some stock write-offs.
 
-## Exploratory Data Analysis
 
-The analysis covered four major areas:
+## Author
 
-### 1. Country Analysis
-
-- Analysed revenue across 38 countries.
-- Identified the United Kingdom as the largest market.
-- Compared revenue across the top-performing countries.
-
-**Key insight:** The United Kingdom contributed approximately 83.97% of total net revenue.
-
-### 2. Monthly Revenue Analysis
-
-- Analysed revenue month by month.
-- Created a monthly revenue trend visualization.
-- Identified the highest and lowest observed revenue months.
-
-**Key insight:** November 2011 recorded the highest monthly revenue, approximately £1.46 million.
-
-*Note: December 2011 contains data only up to December 9, so it represents a partial month.*
-
-### 3. Product Analysis
-
-- Identified the top-selling products by quantity.
-- Compared product quantity with revenue.
-- Investigated an unusually large bulk transaction.
-- Performed a separate ranking excluding that transaction for sensitivity analysis.
-
-**Key insights:**
-- Product 23166 led the adjusted quantity ranking with 78,033 units.
-- Product 85123A led the adjusted top-10 revenue ranking with £104,462.75.
-- Higher sales quantity does not always mean higher revenue.
-
-### 4. Customer Analysis
-
-- Identified 4,372 customers with available CustomerID values.
-- Calculated total revenue per customer.
-- Analysed customer order frequency.
-- Calculated average net revenue per invoice.
-- Investigated customers with negative net revenue.
-- Compared the contribution of the top 10 customers.
-
-**Key insights:**
-- Customer 14646 generated the highest net revenue: £279,489.02.
-- Customer 14911 had the highest invoice frequency: 248 invoices.
-- The top 10 customers contributed approximately 16.53% of identified customer revenue.
-
-## Overall Business Insights
-
-1. Revenue is highly concentrated in the United Kingdom.
-2. November 2011 was the strongest observed month.
-3. Product quantity and revenue rankings can differ significantly.
-4. A small group of customers contributes a meaningful share of revenue.
-5. Returns and accounting adjustments should be investigated separately from normal product sales.
-6. Large unusual transactions should be investigated before deciding whether to exclude them.
-
-## Important Notes
-
-- Total net revenue includes all transaction types, including operational and accounting adjustments.
-- Customer analysis excludes transactions with missing CustomerID values.
-- The adjusted top-product ranking excludes one unusually large bulk transaction only for sensitivity analysis; the original cleaned dataset retains it.
-- Negative revenue does not always represent a normal product return.
-- December 2011 is a partial month in this dataset.
-
-## Project Status
-
-- [x] Data understanding and cleaning
-- [x] Transaction and revenue investigation
-- [x] Country analysis
-- [x] Monthly revenue analysis
-- [x] Product analysis
-- [x] Customer analysis
-- [x] Initial visualizations
-- [ ] Interactive Power BI dashboard
-- [ ] Final project documentation and presentation
-
-## What I Learned
-
-Through this project, I practised:
-
-- Data cleaning with Pandas.
-- Handling missing values and duplicates.
-- Creating new analytical features.
-- Grouping and aggregating transaction data.
-- Investigating unusual transactions.
-- Performing Exploratory Data Analysis.
-- Creating charts using Matplotlib.
-- Converting analytical results into business insights.
-
----
-
-**Author:** Neel
-
-**Project:** Online Retail Sales Analysis
+Neel
